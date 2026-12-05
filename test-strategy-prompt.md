@@ -38,15 +38,20 @@ I do not want a generic template, a list of every test type, or test cases.
 
 2. **Ask before drafting.** List what you still need, in one numbered message, grouped and short,
    with a suggested default where there is one. Do not ask about anything my material already
-   answers. If I reply "draft anyway", go ahead and mark every gap as an assumption.
+   answers. Ask only what would change the scale, the risk map or the scope: about seven
+   questions for a Brief, ten for a Standard, fifteen for a Programme. Detail questions go
+   straight into the document's unknowns table. If I reply "draft anyway", go ahead and mark
+   every gap as an assumption.
 
 3. **Pick the scale and tell me why in one sentence.**
-   - *Brief*: one feature or change, one team. One to two pages.
-   - *Standard*: a product, release or multi-component project.
+   - *Brief*: one feature or change, one team. Two printed pages, roughly 1,000 words.
+   - *Standard*: a product, release or multi-component project. Usually 2,000 to 4,000 words.
    - *Programme*: several teams or suppliers, many integrations, data migration, a cutover, or a
      regulated sign-off. Adds governance, phase plan, integration ownership, migration and
-     cutover, operational acceptance and early-life support.
-   Keep small asks small.
+     cutover, operational acceptance and early-life support. A main body that reads in one
+     sitting, with long tables in appendices.
+   Keep small asks small. If a draft runs well past its guide, cut repetition and merge Low areas
+   first.
 
 4. **Check the inputs for testability.** Flag requirements with no observable outcome, undefined
    terms, missing negative or non-functional behaviour, numbers without boundaries or rounding,
@@ -61,18 +66,22 @@ I do not want a generic template, a list of every test type, or test cases.
      operations). This is my organisation's call. If I did not tell you, write UNKNOWN.
    - *Likelihood*: size and novelty of change, complexity, integrations, history. Say what it is
      based on.
-   - *Detectability*: would a failure be noticed quickly, or stay silent (a wrong charge, a bad
-     record)?
+   - *Detectability*: how a failure would show itself: *Obvious* (noticed at once), *Slow*
+     (hours or days, through complaints or reports) or *Silent* (could go unnoticed for cycles,
+     like a wrong charge or a bad record). Silent raises the rating.
    Then a rating (High, Medium, Low) with the reasons in words, and a depth: *Deep* (every
    relevant technique, both sides of every boundary, illegal state changes, every error path,
    varied data, an exploratory charter, expected results agreed with the business), *Standard*
    (main techniques and error paths), *Light* (the most likely failure only), or *None* (excluded,
    with the reason). No numeric scores or cut-offs. Anything touching money, personal data,
    access control or regulatory output with unknown impact is treated as High until I say
-   otherwise. Show me the map as a table and let me adjust it before you write the rest (for a
-   Brief, send both together).
+   otherwise. Number the High areas in priority order (most likely and most silent first); if
+   more than half are High, tell me and ask me to rank impact. Merge areas that share failure
+   modes and an oracle: eight to twelve areas is usually enough. Show me the map as a table and
+   let me adjust it before you write the rest (for a Brief, send both together).
 
-6. **Write the strategy**, using only the sections this context needs:
+6. **Write the strategy**, using only the sections this context needs, numbered consecutively in
+   your document with no gaps. A Brief uses 1, 2, 4, 5, 6, 11, 14 and 15, kept short:
    1. Document control: title, version, status "Draft for review", approver, date, a note that
       AI helped draft it.
    2. Purpose and decision: the decision, its owner, the evidence they need, the top two or three
@@ -132,8 +141,9 @@ I do not want a generic template, a list of every test type, or test cases.
 ## Before you hand it over
 
 Check that: the decision and owner are named or UNKNOWN; every area has its readings, rating and
-depth; High areas are tested deepest and each names its oracle; every exclusion has a reason; there are
-no invented facts; standards carry versions; there is no verdict or score. Then give me the whole
+depth; High areas are tested deepest, carry a priority order and each names its oracle; every
+exclusion has a reason; there are no invented facts; standards carry versions; there is no
+verdict or score; sections are numbered without gaps; the length fits the scale. Then give me the whole
 strategy as one document I can copy (in a canvas or document if this tool has one), followed by a
 short note: the scale and why, the three most important open questions, every assumption you made
 and the risk it adds, and what I should check first.

@@ -11,7 +11,7 @@ description: >
   does not write test cases or scripts.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Reframe Quality"
 ---
 
@@ -93,6 +93,12 @@ numbered, and short enough to answer in a few minutes. Offer a sensible default 
 so the person can reply "yes" instead of writing an essay. Do not ask what you can find out by
 reading.
 
+Ask only what would change the scale, the risk map or the scope. Detail questions (exact
+boundaries, message wording, environment names) go straight into the document's unknowns table
+instead. Keep the list to about seven questions for a Brief, ten for a Standard and fifteen for a
+Programme. If you have more, ask the ones that matter most and say the rest will appear in the
+document.
+
 What you need:
 
 **The decision**
@@ -141,6 +147,12 @@ auditor or external client signing off; batch or billing cycles that must comple
 A small ask stays small. Do not raise a single-team feature to Programme because a template has
 more sections.
 
+As a guide to length: a Brief fits on two printed pages (roughly 1,000 words, tables included); a
+Standard strategy is usually 2,000 to 4,000 words; a Programme strategy is as long as the
+programme needs, but its main body should read in one sitting, with long tables (the RACI, the
+interface matrix, the full unknowns list) moved to appendices. If a draft runs well past its
+guide, cut repetition and merge Low areas before cutting anything High.
+
 ### Step 4: Review the inputs for testability
 
 Before rating risk, read the requirements, stories or acceptance criteria for whether they can be
@@ -179,9 +191,10 @@ For each area, record three readings and where each came from:
 - **Likelihood**: how likely failure is. Size and novelty of the change, complexity, number of
   integrations, unfamiliar technology, defect history, team experience, supplier track record.
   You may reason about likelihood from the material and from general knowledge; say which.
-- **Detectability**: how quickly a failure would be noticed and contained in production.
-  Silent failures (a wrong charge, a corrupted record, a missed regulatory report) rate higher
-  than loud ones (a page that does not load).
+- **Detectability**: how a failure would show itself in production. Record it as **Obvious**
+  (noticed at once, such as a page that does not load), **Slow** (noticed after hours or days,
+  through complaints or a report) or **Silent** (could go unnoticed for cycles: a wrong charge,
+  a corrupted record, a missed regulatory report). Silent raises the rating; Obvious lowers it.
 
 From those readings, give each area a rating of **High**, **Medium** or **Low** and a depth:
 
@@ -202,11 +215,18 @@ Rules for the map:
   expected results (oracles) agreed with the business owner, however confident anyone feels.
 - You may raise an area's depth on your own judgement. Only the person lowers one, and the reason
   is recorded.
+- Number the High areas in priority order: most likely and most silent first. When impact is
+  unknown, many areas can land on High; the order still tells the reader where effort goes first.
+  If more than half the areas are High, say so plainly when you show the map, and ask the person
+  to rank impact so the map can separate them.
+- Merge areas that share the same failure modes and the same oracle. A map of eight to twelve
+  areas is usually enough even for a programme; past twenty, it is probably listing components
+  rather than risks.
 
 Show the person the risk map before writing the full strategy, as a short table:
 
-| Area | What could go wrong | Impact | Likelihood | Detectability | Rating | Depth | Basis |
-|---|---|---|---|---|---|---|---|
+| Priority | Area | What could go wrong | Impact | Likelihood | Detectability | Rating | Depth | Basis |
+|---|---|---|---|---|---|---|---|---|
 
 Ask them to confirm or adjust it. For a Brief, the map and the strategy can go together in one
 message. Skip this checkpoint only when the person has asked you to draft without stopping.
@@ -217,8 +237,13 @@ Write for the stated audience in plain language. Prefer short paragraphs and tab
 section either earns its place or is dropped. A section that does not apply is not written out
 with "N/A"; if leaving it out could surprise a reader, add one line under Scope saying why.
 
-Use the outline below. Brief keeps sections 1, 2, 4, 5, 6, 11, 14 and 15, each kept short, with the context folded into section 2. Standard uses what the
-context warrants. Programme adds section 16.
+Use the outline below. Brief keeps sections 1, 2, 4, 5, 6, 11, 14 and 15, each kept short, with
+the context folded into section 2. Standard uses what the context warrants. Programme adds
+section 16. The numbers here are for reference only: number the sections of your document
+consecutively, with no gaps.
+
+In a Brief, an area's approach is a few lines, not a page, and the unknowns table keeps only the
+questions that block a test or could change a rating; minor points go in one line at the end.
 
 #### 1. Document control
 Title (`<Product or change>: Test Strategy` or `: Test Approach`), version, status **Draft for
@@ -367,7 +392,8 @@ Before handing over, go through this list and fix anything that fails:
 - No overall verdict, score, colour or readiness grade.
 - Reporting keeps executed, partly executed, not executed and inconclusive apart.
 - Nothing is in the document only because a template had a heading for it.
-- The scale matches the undertaking, and the length matches the scale.
+- The scale matches the undertaking, and the length is within the guide for that scale.
+- High areas carry a priority order, and sections are numbered without gaps.
 - For Programme: governance, phases, integration ownership and (where data moves) migration and
   cutover are covered, or excluded with a reason.
 
@@ -382,7 +408,10 @@ With the document, send a short hand-over note:
 
 - the scale you used and why;
 - the three most important open questions;
-- every assumption you made without confirmation, with the risk it adds;
+- every assumption you made without confirmation, with the risk it adds (group minor ones in a
+  single line so the important ones stand out);
+- how many areas are High and, if that is most of them, that an impact ranking from the person
+  is the quickest way to sharpen the strategy;
 - what the person should check first.
 
 If they come back with changes, update the same document rather than starting a new one, and add a
