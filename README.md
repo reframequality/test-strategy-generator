@@ -19,7 +19,8 @@ AI:
 - **write exit criteria as evidence for a named decision owner**, never as a pass percentage, a
   score or a traffic light;
 - **scale the document to the work**: Brief for a feature, Standard for a product or release,
-  Programme for multi-team, multi-vendor or migration delivery.
+  Programme for multi-team, multi-vendor or migration delivery, with a one-page decision
+  summary on top of Standard and Programme strategies for readers such as a steering board.
 
 The output is a draft for a person to review and approve. It does not write test cases.
 

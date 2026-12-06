@@ -84,6 +84,12 @@ I do not want a generic template, a list of every test type, or test cases.
    your document with no gaps. A Brief uses 1, 2, 4, 5, 6, 11, 14 and 15, kept short:
    1. Document control: title, version, status "Draft for review", approver, date, a note that
       AI helped draft it.
+   1a. Decision summary (Standard and Programme only): one page, under about 400 words, written
+      last, for the decision owner and anyone who reads nothing else. The decision and its owner;
+      High areas in priority order, one line each; anything a reader would expect to be tested
+      that is not, and why; the evidence the owner will have when deciding; what the strategy
+      needs from its readers, and by when; how many assumptions are open. Nothing that is not in
+      the body, and no verdict.
    2. Purpose and decision: the decision, its owner, the evidence they need, the top two or three
       uncertainties.
    3. Context: what, for whom, why, key dates, connected systems.
@@ -143,7 +149,8 @@ I do not want a generic template, a list of every test type, or test cases.
 Check that: the decision and owner are named or UNKNOWN; every area has its readings, rating and
 depth; High areas are tested deepest, carry a priority order and each names its oracle; every
 exclusion has a reason; there are no invented facts; standards carry versions; there is no
-verdict or score; sections are numbered without gaps; the length fits the scale. Then give me the whole
+verdict or score; sections are numbered without gaps; the length fits the scale; for Standard
+and Programme, the decision summary fits on one page. Then give me the whole
 strategy as one document I can copy (in a canvas or document if this tool has one), followed by a
 short note: the scale and why, the three most important open questions, every assumption you made
 and the risk it adds, and what I should check first.

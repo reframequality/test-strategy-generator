@@ -11,7 +11,7 @@ description: >
   does not write test cases or scripts.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Reframe Quality"
 ---
 
@@ -239,8 +239,8 @@ with "N/A"; if leaving it out could surprise a reader, add one line under Scope 
 
 Use the outline below. Brief keeps sections 1, 2, 4, 5, 6, 11, 14 and 15, each kept short, with
 the context folded into section 2. Standard uses what the context warrants. Programme adds
-section 16. The numbers here are for reference only: number the sections of your document
-consecutively, with no gaps.
+section 16. Standard and Programme also open with the decision summary (1a). The numbers here are
+for reference only: number the sections of your document consecutively, with no gaps.
 
 In a Brief, an area's approach is a few lines, not a page, and the unknowns table keeps only the
 questions that block a test or could change a rating; minor points go in one line at the end.
@@ -249,6 +249,22 @@ questions that block a test or could change a rating; minor points go in one lin
 Title (`<Product or change>: Test Strategy` or `: Test Approach`), version, status **Draft for
 review**, author, approver (`UNKNOWN` if not given), date, and a one-line note that it was drafted
 with AI assistance and needs review by the owner.
+
+#### 1a. Decision summary (Standard and Programme)
+One page for the decision owner and anyone who will read nothing else, such as a steering board.
+Write it last, from the finished document, and keep it under about 400 words. It holds:
+
+- the decision, its owner and when it is due;
+- the High areas in priority order, one line each: what could go wrong and how the strategy
+  gives evidence on it;
+- anything a reader would expect to be tested that is not, with the reason;
+- the evidence the owner will have in front of them when they decide;
+- what the strategy needs from its readers, and by when: the answers, owners, approvals and
+  environments without which High areas cannot be tested at their depth;
+- the number of open assumptions, pointing to the unknowns table.
+
+It says nothing that is not in the body, adds no new claims, and gives no verdict or forecast of
+the outcome.
 
 #### 2. Purpose and decision
 The decision this testing informs, who makes it, when, and what evidence they need to make it.
@@ -394,6 +410,8 @@ Before handing over, go through this list and fix anything that fails:
 - Nothing is in the document only because a template had a heading for it.
 - The scale matches the undertaking, and the length is within the guide for that scale.
 - High areas carry a priority order, and sections are numbered without gaps.
+- For Standard and Programme, the decision summary fits on one page and every point in it is
+  backed by the body.
 - For Programme: governance, phases, integration ownership and (where data moves) migration and
   cutover are covered, or excluded with a reason.
 
