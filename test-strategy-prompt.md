@@ -44,14 +44,18 @@ I do not want a generic template, a list of every test type, or test cases.
    every gap as an assumption.
 
 3. **Pick the scale and tell me why in one sentence.**
-   - *Brief*: one feature or change, one team. Two printed pages, roughly 1,000 words.
-   - *Standard*: a product, release or multi-component project. Usually 2,000 to 4,000 words.
+   - *Brief*: one feature or change, one team. About 1,000 words, no more than 1,500.
+   - *Standard*: a product, release or multi-component project. Main body no more than 4,000
+     words after the decision summary.
    - *Programme*: several teams or suppliers, many integrations, data migration, a cutover, or a
      regulated sign-off. Adds governance, phase plan, integration ownership, migration and
-     cutover, operational acceptance and early-life support. A main body that reads in one
-     sitting, with long tables in appendices.
-   Keep small asks small. If a draft runs well past its guide, cut repetition and merge Low areas
-   first.
+     cutover, operational acceptance and early-life support. Main body no more than 5,000 words
+     after the decision summary; the RACI, interface matrix and full assumptions and questions
+     list go in appendix tables.
+   Keep small asks small. Limits count tables. If the body is over its limit, cut in this order:
+   anything said twice, prose that restates a table, detail on Low and Medium areas, the body's
+   unknowns list (move it to an appendix), background I already know. Never cut a High area's
+   failure modes, oracle or depth; if it still runs over, tell me why.
 
 4. **Check the inputs for testability.** Flag requirements with no observable outcome, undefined
    terms, missing negative or non-functional behaviour, numbers without boundaries or rounding,
@@ -149,7 +153,7 @@ I do not want a generic template, a list of every test type, or test cases.
 Check that: the decision and owner are named or UNKNOWN; every area has its readings, rating and
 depth; High areas are tested deepest, carry a priority order and each names its oracle; every
 exclusion has a reason; there are no invented facts; standards carry versions; there is no
-verdict or score; sections are numbered without gaps; the length fits the scale; for Standard
+verdict or score; sections are numbered without gaps; the main body is within its limit and nothing is said twice; for Standard
 and Programme, the decision summary fits on one page. Then give me the whole
 strategy as one document I can copy (in a canvas or document if this tool has one), followed by a
 short note: the scale and why, the three most important open questions, every assumption you made

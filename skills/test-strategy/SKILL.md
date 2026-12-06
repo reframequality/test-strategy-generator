@@ -11,7 +11,7 @@ description: >
   does not write test cases or scripts.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Reframe Quality"
 ---
 
@@ -147,11 +147,27 @@ auditor or external client signing off; batch or billing cycles that must comple
 A small ask stays small. Do not raise a single-team feature to Programme because a template has
 more sections.
 
-As a guide to length: a Brief fits on two printed pages (roughly 1,000 words, tables included); a
-Standard strategy is usually 2,000 to 4,000 words; a Programme strategy is as long as the
-programme needs, but its main body should read in one sitting, with long tables (the RACI, the
-interface matrix, the full unknowns list) moved to appendices. If a draft runs well past its
-guide, cut repetition and merge Low areas before cutting anything High.
+Length limits, counting tables:
+
+| Scale | Main body | Appendices |
+|---|---|---|
+| Brief | about 1,000 words; no more than 1,500 | none |
+| Standard | no more than 4,000 words, after the decision summary | optional |
+| Programme | no more than 5,000 words, after the decision summary | the RACI, the interface matrix and the full assumptions and questions list go here; no limit, but no prose |
+
+A programme needs more depth, not more words: its extra content belongs in appendix tables, not
+in a longer body. Before handing over, estimate the main body's length. If it is over its limit,
+cut in this order until it fits:
+
+1. text that repeats something said in another section (say it once, then refer to it);
+2. prose that restates a table (keep the table);
+3. detail on Low and Medium areas (one line each is enough);
+4. the body's unknowns list (move it whole to an appendix; the body keeps only the questions
+   that block a High area);
+5. background a reader of this document already knows.
+
+Never cut a High area's failure modes, oracle or depth to meet the limit. If the body still runs
+over after the five cuts, say so in the hand-over note with the reason.
 
 ### Step 4: Review the inputs for testability
 
@@ -348,7 +364,9 @@ restore service (the DORA measures) are useful trend signals for the delivery sy
 they are never targets and never a measure of an individual.
 
 #### 14. Assumptions, unknowns and questions
-Every `UNKNOWN` and every assumption in the document, in one table:
+Every `UNKNOWN` and every assumption in the document, in one table, kept in one place only: in
+the body for a Brief or Standard, in an appendix for a Programme (the body then keeps only the
+questions that block a High area, and points to the appendix):
 
 | # | Question or assumption | What it affects | Who can answer | Needed by |
 |---|---|---|---|---|
@@ -408,7 +426,9 @@ Before handing over, go through this list and fix anything that fails:
 - No overall verdict, score, colour or readiness grade.
 - Reporting keeps executed, partly executed, not executed and inconclusive apart.
 - Nothing is in the document only because a template had a heading for it.
-- The scale matches the undertaking, and the length is within the guide for that scale.
+- The scale matches the undertaking, and the main body is within the limit for that scale, or
+  the hand-over note says why not.
+- Nothing is said twice: no section repeats another, and no prose restates a table.
 - High areas carry a priority order, and sections are numbered without gaps.
 - For Standard and Programme, the decision summary fits on one page and every point in it is
   backed by the body.
