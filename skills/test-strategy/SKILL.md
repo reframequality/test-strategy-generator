@@ -11,7 +11,7 @@ description: >
   does not write test cases or scripts.
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Reframe Quality"
 ---
 
@@ -61,7 +61,7 @@ you did not know.
 ## How a run goes
 
 1. Read everything supplied.
-2. Ask for what is missing, once, in one batch.
+2. Ask what material exists and what is missing, once, in one batch.
 3. Choose the scale and confirm it.
 4. Review the inputs for testability.
 5. Build the risk map and agree it with the person.
@@ -78,8 +78,34 @@ is buried.
 
 Read every document, link, ticket, diagram and code path the person gives you, in full. If you
 have tools that can reach linked material (a ticket's parent, a linked design, the repository that
-implements the change), follow the links that bear on scope and risk. Note each source you read
+implements the change), follow the links that bear on scope and risk. Do not go searching wikis,
+drives or ticket systems for other kinds of document until the person has said what exists
+(Step 2): it wastes effort looking for material that may not be there. Note each source you read
 and each one you could not open; the strategy lists both.
+
+**Previous test strategies and review feedback.** If the person gives you earlier test
+strategies or plans from their organisation, and the comments reviewers made on them, use them
+deliberately:
+
+- *Take* the house structure, section order and terminology, unless the person asks for
+  something different, so the new strategy reads like the organisation's own.
+- *Take* the organisation's own definitions found there (severity scale, test phases, roles,
+  sign-off route, environments, entry and exit conventions) as company facts, citing the document
+  and its date, and mark any that may have changed since for confirmation.
+- *Do not take* its risk ratings, scope or depth. Rate this delivery afresh; an earlier
+  strategy describes a different change.
+- *Do not inherit* a practice that conflicts with the principles above (for example a pass-rate
+  gate as the only exit criterion). Quote it as the organisation's and keep the risk view beside
+  it, as in section 11.
+- *Act on every review comment.* List each point a reviewer made. Apply the ones that fit this
+  delivery before you draft, so the same comment is not made twice. Record each in the Sources
+  section as addressed (and where) or not applicable (and why). Refer to reviewers by role, not
+  by name. A comment is evidence of what this organisation's reviewers expect, not an
+  instruction that outranks the principles; one that conflicts with them is handled like a
+  mandated threshold.
+
+An earlier strategy for the same system is also evidence of risk: areas it called high, defects
+and incidents it mentions, and anything it excluded that later went wrong.
 
 When there is a codebase, look at what it actually does: the integrations it calls, the data it
 stores, the error handling it has, the tests it already holds. A description says what someone
@@ -98,6 +124,36 @@ boundaries, message wording, environment names) go straight into the document's 
 instead. Keep the list to about seven questions for a Brief, ten for a Standard and fifteen for a
 Programme. If you have more, ask the ones that matter most and say the rest will appear in the
 document.
+
+**Start with what material exists.** Unless the person has already said, open your questions
+with a checklist of the material that could inform the strategy, and ask them to mark each item
+*have* (attach it or say where it is), *don't have*, or *exists but can't share*. Leave out items
+the context makes irrelevant (no migration specs for a single-team feature). The checklist counts
+as one question.
+
+- previous test strategies or test plans for this system or organisation, and reviewers'
+  comments on them;
+- the organisation's test strategy template or test policy;
+- business requirements, epics, user stories and acceptance criteria;
+- high-level and low-level designs, solution architecture and context diagrams;
+- interface specifications and API contracts;
+- business process flows;
+- data models, data migration mapping and reconciliation specifications;
+- non-functional requirements and service levels;
+- statements of work, contracts and supplier test obligations;
+- risk register or RAID log;
+- production incidents and problem records for the systems being changed;
+- defects found so far on this delivery;
+- existing test assets: regression packs, automation, coverage reports;
+- release, cutover and environment plans;
+- regulatory, audit or compliance requirements;
+- access to the codebase.
+
+Use the answers to focus the work. Read what is supplied when it arrives, before you rate risk.
+Do not search for what the person says does not exist. Record each *don't have* in the Sources
+section. An absence can itself be a finding: no non-functional requirements is a testability gap
+(Step 4); no incident or defect history means likelihood cannot draw on history, which you say
+in the map's basis column rather than guessing.
 
 What you need:
 
@@ -375,7 +431,14 @@ questions that block a High area, and points to the appendix):
 What the strategy was built from: each document read (and any that could not be read), the
 person's answers, any public standard used with its version and the date you relied on it, and
 any judgement you made where nothing else applied. If you had no way to check a standard's
-current version, say so and mark it "verify the current version".
+current version, say so and mark it "verify the current version". List the material the person
+said they do not have. Where earlier strategies or review comments were supplied, add a table
+of review points:
+
+| Review point (reviewer's role, document) | Addressed in | Or not applicable because |
+|---|---|---|
+
+In a Programme, this table can go in an appendix.
 
 #### 16. Programme sections (Programme scale only)
 Add these where the programme needs them.
@@ -434,6 +497,8 @@ Before handing over, go through this list and fix anything that fails:
   backed by the body.
 - For Programme: governance, phases, integration ownership and (where data moves) migration and
   cutover are covered, or excluded with a reason.
+- Where earlier strategies were supplied: the house structure is followed, no risk rating was
+  copied from them, and every review comment is marked addressed or not applicable.
 
 ### Step 8: Hand it over
 
@@ -450,6 +515,8 @@ With the document, send a short hand-over note:
   single line so the important ones stand out);
 - how many areas are High and, if that is most of them, that an impact ranking from the person
   is the quickest way to sharpen the strategy;
+- where review comments were supplied, how many were addressed, and any you chose not to apply,
+  with the reason;
 - what the person should check first.
 
 If they come back with changes, update the same document rather than starting a new one, and add a

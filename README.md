@@ -10,6 +10,9 @@ and confident names, dates and tools nobody gave it. This kit is built to stop t
 AI:
 
 - **start from the decision** the testing has to support, and who makes it;
+- **find out what material you have first** (earlier strategies and reviewers' comments on them,
+  designs, interface specs, incident and defect history and so on), reuse your house structure,
+  and act on every past review comment before drafting;
 - **ask for the facts only your organisation knows** (what failure costs you, your obligations,
   your owners, environments and dates) and mark anything unanswered as `UNKNOWN` instead of
   guessing;
