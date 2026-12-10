@@ -9,7 +9,9 @@ every test type listed, a test pyramid with made-up percentages, a pass rate as 
 and confident names, dates and tools nobody gave it. This kit is built to stop that. It makes the
 AI:
 
-- **start from the decision** the testing has to support, and who makes it;
+- **start from the decision** the testing has to support, who makes it, and the business
+  objectives behind it, then **commit to a few explicit choices**, each with what it costs and
+  what it rules out;
 - **find out what material you have first** (earlier strategies and reviewers' comments on them,
   designs, interface specs, incident and defect history and so on), reuse your house structure,
   and act on every past review comment before drafting;

@@ -17,6 +17,7 @@ I do not want a generic template, a list of every test type, or test cases.
 
 - What is being built or changed:
 - The decision this testing supports, who makes it, and when:
+- The one or two business objectives this delivery must achieve:
 - Who will read the strategy:
 - Users of the system (customers, staff, partners, other systems):
 - Systems it connects to, and which connections are new or changing:
@@ -124,13 +125,18 @@ clearly don't apply.
    1. Document control: title, version, status "Draft for review", approver, date, a note that
       AI helped draft it.
    1a. Decision summary (Standard and Programme only): one page, under about 400 words, written
-      last, for the decision owner and anyone who reads nothing else. The decision and its owner;
-      High areas in priority order, one line each; anything a reader would expect to be tested
+      last, for the decision owner and anyone who reads nothing else. The decision, its owner and
+      the objectives it serves; the key choices with their cost; High areas in priority order,
+      one line each; anything a reader would expect to be tested
       that is not, and why; the evidence the owner will have when deciding; what the strategy
       needs from its readers, and by when; how many assumptions are open. Nothing that is not in
       the body, and no verdict.
-   2. Purpose and decision: the decision, its owner, the evidence they need, the top two or three
-      uncertainties.
+   2. Purpose and decision: the decision, its owner, the one or two stakeholder objectives it
+      serves (UNKNOWN if I did not say), the evidence they need, the top two or three
+      uncertainties. Then the **key choices**: three to five (two or three for a Brief), each a
+      commitment linked to an objective or High area, saying what it costs and what it rules out.
+      Leave out anything that costs nothing ("we will ensure quality"). Someone new should be able
+      to use the list to make the same call next week.
    3. Context: what, for whom, why, key dates, connected systems.
    4. Scope: in scope; then each exclusion on one line as
       `<area>: <out of scope | not this release | covered elsewhere by ... | light only> because <reason>`.
@@ -142,8 +148,11 @@ clearly don't apply.
    8. Non-functional: only what matters here, with targets from my organisation, or proposed
       targets marked "confirm" and any public standard named with its version. Performance as
       percentiles under a named load. Load and security testing need written approval first.
-   9. Automation and regression: what, at which level, why it is worth maintaining, who maintains
-      it, how the regression set stays lean. Name tools only if I named them.
+   9. Automation, regression and continuity: what, at which level, why it is worth maintaining,
+      how the regression set stays lean. Name tools only if I named them. Then what we keep when
+      the delivery ends (regression packs, test and reference data, environments, anything that
+      cannot be recreated later, such as legacy outputs captured before switch-off), who owns
+      each afterwards (UNKNOWN until I say), and what is lost if nobody does.
    10. Environments and test data: what each environment is for, real versus stubbed
        dependencies, data source, masking, refresh, cross-system consistency.
    11. Entry, exit and suspension criteria, written as evidence, not pass percentages. If my
@@ -186,7 +195,8 @@ clearly don't apply.
 
 ## Before you hand it over
 
-Check that: the decision and owner are named or UNKNOWN; every area has its readings, rating and
+Check that: the decision, owner and objectives are named or UNKNOWN; each key choice names its cost
+and what it rules out; every area has its readings, rating and
 depth; High areas are tested deepest, carry a priority order and each names its oracle; every
 exclusion has a reason; there are no invented facts; standards carry versions; there is no
 verdict or score; sections are numbered without gaps; the main body is within its limit and nothing is said twice; for Standard

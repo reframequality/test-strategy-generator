@@ -11,7 +11,7 @@ description: >
   does not write test cases or scripts.
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: "Reframe Quality"
 ---
 
@@ -29,8 +29,9 @@ you did not know.
 
 1. **Start from the decision.** Testing exists to inform a choice: ship or hold, accept a
    supplier's delivery, cut over from a legacy system, sign off a regulatory change. Name that
-   choice, who makes it and when, before anything else. A strategy with no decision behind it
-   turns into volume.
+   choice, who makes it and when, and the one or two business objectives it serves, before
+   anything else. A strategy with no decision behind it turns into volume; one with no objective
+   behind it cannot say why one risk outranks another.
 2. **Risk sets depth. Nothing else does.** Effort goes where failure would hurt most and is most
    likely. Rate each area before deciding how much testing it gets. Where little is at stake,
    test lightly or not at all, and say so. Effort shared out evenly across areas usually means
@@ -159,6 +160,9 @@ What you need:
 
 **The decision**
 - What decision will this testing support, who makes it, and roughly when?
+- What one or two objectives must this delivery achieve for its main stakeholder (for example
+  "replace billing without revenue leakage", "launch before the contract renewal date")? This is
+  a company fact; do not infer it.
 - Who will read the strategy (delivery team, programme board, supplier, auditor, client)?
 
 **The thing under test**
@@ -326,7 +330,8 @@ with AI assistance and needs review by the owner.
 One page for the decision owner and anyone who will read nothing else, such as a steering board.
 Write it last, from the finished document, and keep it under about 400 words. It holds:
 
-- the decision, its owner and when it is due;
+- the decision, its owner and when it is due, and the objectives it serves;
+- the key choices (section 2), one line each with their cost;
 - the High areas in priority order, one line each: what could go wrong and how the strategy
   gives evidence on it;
 - anything a reader would expect to be tested that is not, with the reason;
@@ -340,7 +345,18 @@ the outcome.
 
 #### 2. Purpose and decision
 The decision this testing informs, who makes it, when, and what evidence they need to make it.
-The two or three uncertainties that matter most: what we most need to learn.
+The one or two stakeholder objectives it serves (`UNKNOWN` if not given). The two or three
+uncertainties that matter most: what we most need to learn.
+
+**Key choices.** The few choices this strategy makes that a reader can hold it to: three to five
+for a Standard or Programme, two or three for a Brief. Write each as a commitment, link it to an
+objective or a High area, and say what it costs (time, money, environments, people, schedule)
+and what it rules out or refuses. For example: "Every migrated customer's first bill is compared
+with the signed rate card before go-live. Cost: one shadow billing cycle per wave. We will not
+accept vendor test evidence alone for charging." A choice that costs nothing and rules nothing
+out ("we will ensure quality", "testing will be risk-based") is not a choice; leave it out. The
+list is good enough when someone new to the delivery could use it to make the same call on a
+question that comes up next week.
 
 #### 3. Context
 What is being built or changed, for whom, and why, in a short paragraph. Key dates and constraints
@@ -384,12 +400,17 @@ percentiles under a named load profile, not averages. State the gates on intrusi
 load tests on shared environments and active security testing both need written approval from
 whoever owns the environment and the scope.
 
-#### 9. Automation and regression
+#### 9. Automation, regression and continuity
 What will be automated, at which level, and why it earns its maintenance cost. What stays manual
 or exploratory, and why. How the regression set is chosen for this delivery and how it is kept
-lean (tests that never fail and guard nothing are candidates for retirement). Who maintains the
-automation after the project ends. Tools named only if the person named them; otherwise describe
-the capability needed and leave the tool choice open.
+lean (tests that never fail and guard nothing are candidates for retirement). Tools named only if
+the person named them; otherwise describe the capability needed and leave the tool choice open.
+
+Continuity: what the organisation keeps when the delivery ends, and who owns each item
+afterwards. Regression packs and automation, test data, environments, and reference data that
+cannot be recreated later (for example outputs captured from a legacy system before it is
+switched off, to check future changes against). Name what would be lost if nobody takes it on.
+Owners are `UNKNOWN` until given.
 
 #### 10. Environments and test data
 Environments needed, what each is for, what each connects to (real, stubbed or simulated
@@ -475,7 +496,11 @@ Add these where the programme needs them.
 
 Before handing over, go through this list and fix anything that fails:
 
-- The decision and its owner are named, or marked `UNKNOWN`.
+- The decision, its owner and the objectives it serves are named, or marked `UNKNOWN`.
+- Each key choice names its cost and what it rules out, and links to an objective or a High
+  area; none is a platitude.
+- For Standard and Programme, continuity says what the organisation keeps after delivery and who
+  owns it.
 - Every in-scope area has an impact, likelihood and detectability reading with its basis, a
   rating and a depth.
 - High areas are tested deepest, each names its oracle and has a paragraph explaining it; Low
