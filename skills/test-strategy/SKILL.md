@@ -11,7 +11,7 @@ description: >
   does not write test cases or scripts.
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   author: "Reframe Quality"
 ---
 
@@ -608,6 +608,16 @@ and integrations that copy data.
 Pricing and promotions combined, stock and reservation, basket to order to fulfilment, payment
 and refund paths, peak load events, accessibility, consent and tracking, the order confirmation
 and email chain.
+
+### AI features and agents
+Where the product includes a language model or an agent that calls tools. One run proves little,
+so pass criteria are a count over repeated runs of the same input. The product's stated purpose,
+and what it must refuse, are the main oracle. Consider conversations over several turns (earlier
+instructions still kept, a correction that sticks), off-topic requests and attempts to override
+its instructions; the tools it calls, their arguments, and whether what it claims to have done
+actually happened, not only its final answer; data it should not reveal; a retest whenever the
+model, the prompt or a connected tool changes, since each is a change to the product; and, after
+release, traces sampled and read on a schedule, and a named person who can switch it off.
 
 For other domains, ask the person which failures their industry fears most and build the lens
 from their answer.

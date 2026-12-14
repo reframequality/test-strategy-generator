@@ -66,8 +66,8 @@ only when you say so, and it adds rather than overwrites.
 Both files are plain text. Common changes:
 
 - add your organisation's severity definitions, document template or risk categories;
-- add a domain lens for your industry next to the BSS, payments, regulated-data and e-commerce
-  ones in the skill;
+- add a domain lens for your industry next to the BSS, payments, regulated-data, e-commerce
+  and AI-feature ones in the skill;
 - name your standard tools and environments so the AI can use them instead of marking them
   unknown.
 

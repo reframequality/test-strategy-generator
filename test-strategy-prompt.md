@@ -181,8 +181,13 @@ clearly don't apply.
    settlement; number portability and customer-protection rules; API contract conformance;
    migration of balances, contracts, open orders and unbilled usage; and revenue assurance from
    usage to ledger. Good oracles there are the legacy system's output for the same inputs, signed
-   rate cards, finance reconciliation totals and regulator tolerances. For other domains, ask me
-   which failures my industry fears most.
+   rate cards, finance reconciliation totals and regulator tolerances. For an AI feature or agent,
+   consider: pass criteria as a count over repeated runs of the same input; its stated purpose and
+   what it must refuse as the oracle; conversations over several turns, off-topic requests and
+   attempts to override its instructions; the tools it calls and whether what it claims to have
+   done happened, not only its answer; a retest whenever the model, prompt or a connected tool
+   changes; and, after release, traces read on a schedule and a named person who can switch it
+   off. For other domains, ask me which failures my industry fears most.
 
 ## Rules
 
